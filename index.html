@@ -35,9 +35,10 @@
                 <a href="#about" class="nav-item">Tentang</a>
                 <a href="#projects" class="nav-item">Proyek</a>
                 <a href="#journey" class="nav-item">Perjalanan</a>
+                <a href="#terminal" class="nav-item">Terminal</a>
                 <a href="#contact" class="nav-item">Kontak</a>
             </div>
-            <div class="nav-toggle" id="navToggle">
+            <div class="nav-toggle" id="navToggle" role="button" tabindex="0" aria-label="Buka menu" aria-controls="navMenu" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </div>
         </div>
@@ -162,6 +163,24 @@
         </div>
     </section>
 
+        <section id="terminal" class="section">
+        <h2 class="section-title">Terminal</h2>
+        <div class="term">
+            <div class="term-output" id="termOutput" role="log" aria-live="polite">Ketik sebuah perintah lalu tekan Enter, atau pilih tombol di bawah.</div>
+            <form class="term-form" id="termForm">
+                <label for="termInput">mhd@root:~$</label>
+                <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bantuan">
+            </form>
+            <div class="term-commands">
+                <button type="button" data-cmd="bantuan">bantuan</button>
+                <button type="button" data-cmd="ayat">ayat</button>
+                <button type="button" data-cmd="sulap">sulap</button>
+                <button type="button" data-cmd="proyek">proyek</button>
+                <button type="button" data-cmd="bersih">bersih</button>
+            </div>
+        </div>
+    </section>
+
     <section id="contact" class="section bg-darker">
         <h2 class="section-title">Hubungi Saya</h2>
         <div class="contact-container">
@@ -184,5 +203,6 @@
     <div class="toast" id="toast">Notifikasi</div>
 
     <script src="script.js"></script>
+    <script src="terminal.js"></script>
 </body>
 </html>
