@@ -656,3 +656,82 @@ body {
         padding: 4rem 1rem;
     }
 }
+
+/* --- TERMINAL --- */
+.term {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: rgba(13, 17, 23, 0.9);
+    padding: 1.5rem;
+}
+.term-output,
+.term-form {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.95rem;
+}
+.term-output {
+    height: 320px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+}
+.term-output .cmd { color: var(--accent-color); }
+.term-output .arab {
+    direction: rtl;
+    font-size: 1.7rem;
+    line-height: 2.2;
+    color: var(--text-main);
+}
+.term-output .cards {
+    font-size: 1.6rem;
+    color: var(--text-main);
+}
+.term-form {
+    display: flex;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    color: var(--accent-color);
+}
+.term-form input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text-main);
+    font: inherit;
+}
+.term-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.term-commands button {
+    background: rgba(0, 255, 102, 0.1);
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    border-radius: 15px;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 3px 14px;
+    cursor: pointer;
+}
+.term-commands button:hover { border-color: var(--accent-color); }
+
+/* --- AKSESIBILITAS --- 
+SIAL CAPEK BANGET NULIS KODE BOSS*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid var(--accent-tertiary);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
