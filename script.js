@@ -55,6 +55,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 3000);
         }
     }
+        if (navToggle && navMenu) {
+        // Menu bisa dibuka lewat keyboard, status dibaca pembaca layar
+        navToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navToggle.click();
+            }
+        });
+        new MutationObserver(() => {
+            navToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+        }).observe(navMenu, { attributes: true, attributeFilter: ['class'] });
+    }
 
     const contactLinks = document.querySelectorAll('.contact-link, .btn-link');
     contactLinks.forEach(link => {
