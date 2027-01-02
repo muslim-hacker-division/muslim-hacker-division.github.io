@@ -98,3 +98,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (button) run(button.dataset.cmd);
     });
 });
+// Buka dan tutup terminal mengambang
+document.addEventListener('DOMContentLoaded', () => {
+    const fab = document.getElementById('termFab');
+    const panel = document.getElementById('termPanel');
+    if (!fab || !panel) return;
+
+    function setOpen(open) {
+        panel.hidden = !open;
+        fab.setAttribute('aria-expanded', open);
+        fab.setAttribute('aria-label', open ? 'Tutup terminal' : 'Buka terminal');
+        fab.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-terminal';
+        // Di HP input tidak difokuskan supaya keyboard tidak langsung muncul
+        if (open && window.matchMedia('(pointer: fine)').matches) {
+            document.getElementById('termInput').focus();
+        }
+    }
+
+    fab.addEventListener('click', () => setOpen(panel.hidden));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) {
+            setOpen(false);
+            fab.focus();
+        }
+    });
+});
+
