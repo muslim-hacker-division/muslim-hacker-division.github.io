@@ -735,3 +735,34 @@ input:focus-visible,
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* --- TERMINAL MENGAMBANG --- */
+.term-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    background: var(--bg-secondary);
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+    z-index: 1100;
+}
+.term-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 88px;
+    width: min(420px, calc(100vw - 40px));
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-color: var(--accent-color);
+    z-index: 1100;
+}
+.term-panel .term-output { height: min(320px, 40vh); }
+
+/* notifikasi digeser agar tidak menutupi tombol */
+.toast { bottom: 90px; }
